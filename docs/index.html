@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>linkclean — strip tracking and secrets from URLs</title>
+  <meta name="description" content="Local-first CLI that removes tracking parameters and redacts secrets from URLs before you share them.">
+  <meta property="og:title" content="linkclean">
+  <meta property="og:description" content="Strip tracking and secrets before you share a link. Local-first, zero dependencies.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://raw.githubusercontent.com/apt-6/linkclean/main/assets/banner.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0b1020; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; }
+    main { max-width: 860px; margin: 0 auto; padding: 40px 22px 80px; }
+    img.banner { width: 100%; border-radius: 14px; border: 1px solid #1c2542; }
+    h1 { font-size: 2rem; margin: 32px 0 8px; }
+    p.lead { color: #9aa7b8; font-size: 1.15rem; margin-top: 0; }
+    pre { background: #111830; border: 1px solid #1c2542; border-radius: 10px; padding: 16px; overflow-x: auto; font-size: .92rem; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    a { color: #7c9cff; }
+    .buttons { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0; }
+    .btn { display: inline-block; padding: 11px 18px; border-radius: 9px; text-decoration: none; font-weight: 600; border: 1px solid #2a3658; }
+    .btn.primary { background: #7c9cff; color: #060b1c; border-color: #7c9cff; }
+    .btn.ghost { color: #e6edf3; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #1c2542; }
+    th { color: #9aa7b8; font-weight: 600; }
+    footer { color: #7d8aa0; font-size: .9rem; margin-top: 48px; }
+  </style>
+</head>
+<body>
+<main>
+  <img class="banner" src="../assets/banner.svg" alt="linkclean banner">
+
+  <h1>Strip tracking and secrets before you share a link.</h1>
+  <p class="lead">Local-first, zero-dependency CLI for tracking parameters, tokens and credentials in URLs.</p>
+
+  <div class="buttons">
+    <a class="btn primary" href="https://github.com/apt-6/linkclean">View on GitHub</a>
+    <a class="btn ghost" href="https://github.com/apt-6/linkclean#install">Install</a>
+  </div>
+
+  <h2>Install</h2>
+  <pre><code>git clone https://github.com/apt-6/linkclean.git
+cd linkclean
+python3 -m pip install .</code></pre>
+
+  <h2>Use</h2>
+  <pre><code>linkclean "https://shop.example/item?utm_campaign=sale&amp;gclid=123&amp;color=red"
+# https://shop.example/item?color=red
+
+linkclean "https://api.example/cb?code=abc123" --explain
+# https://api.example/cb?code=[REDACTED]
+#   - redacted code</code></pre>
+
+  <h2>Removes</h2>
+  <table>
+    <tr><th>Type</th><th>Examples</th></tr>
+    <tr><td>Tracking</td><td><code>utm_*</code>, <code>fbclid</code>, <code>gclid</code>, <code>msclkid</code>, <code>mkt_tok</code></td></tr>
+    <tr><td>Secrets</td><td><code>token</code>, <code>api_key</code>, <code>password</code>, <code>jwt</code>, <code>code</code></td></tr>
+    <tr><td>Credentials</td><td><code>user:password@host</code></td></tr>
+  </table>
+
+  <footer>
+    Built by <a href="https://github.com/apt-6">Onionvuln-Ai</a>. MIT licensed.
+  </footer>
+</main>
+</body>
+</html>
