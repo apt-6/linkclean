@@ -14,6 +14,9 @@
 and sensitive query values, and prints a clean URL. It runs locally, has **zero
 runtime dependencies**, and never fetches the URL.
 
+> **No install?** Use linkclean in your browser:
+> **[apt-6.github.io/tools/#linkclean](https://apt-6.github.io/tools/#linkclean)**
+
 ```text
 $ linkclean "https://example.com/article?utm_source=news&fbclid=abc&q=privacy"
 https://example.com/article?q=privacy
