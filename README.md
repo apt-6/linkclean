@@ -7,6 +7,9 @@
 [![tests](https://github.com/apt-6/linkclean/actions/workflows/tests.yml/badge.svg)](https://github.com/apt-6/linkclean/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
+[![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-54e3a1)](pyproject.toml)
+[![release](https://img.shields.io/github/v/release/apt-6/linkclean?color=d9a441)](https://github.com/apt-6/linkclean/releases)
+[![in the browser](https://img.shields.io/badge/in--browser-linkclean-54e3a1)](https://apt-6.github.io/tools/#linkclean)
 
 **Remove tracking parameters and redact secrets from a URL before you paste it anywhere.**
 
@@ -105,6 +108,20 @@ python3 -m unittest discover -s tests -v
 
 See [SECURITY.md](SECURITY.md). Please do not open a public issue containing
 real tokens or personal data.
+
+## Related
+
+Part of [apt-6](https://github.com/apt-6), local-first tools for people who handle
+sensitive data:
+
+| Project | Reach for it when |
+| --- | --- |
+| [masklog](https://github.com/apt-6/masklog) | the secret is in a whole log file, not a single URL |
+| [phishlens](https://github.com/apt-6/phishlens) | you need to judge whether a URL is hostile, not just clean it |
+| [tools](https://github.com/apt-6/tools) | you would rather not install anything |
+| [atlas](https://github.com/apt-6/atlas) | you are looking for research resources |
+
+If it saved you from pasting a token into a ticket: **[★ star apt-6/linkclean](https://github.com/apt-6/linkclean)**.
 
 ## License
 
